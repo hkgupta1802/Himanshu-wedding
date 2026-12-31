@@ -628,7 +628,7 @@ footer .script {
     </p>
 
     <p class="script" style="font-size:34px;color:#e8c98c;margin-top:18px">
-      #The ShaHi Wedding
+      #ShaHi Wedding
     </p>
 
     <button class="enter" onclick="enterInvitation()">
@@ -1052,20 +1052,23 @@ function toggleMusic(){
 document.addEventListener('visibilitychange',()=>{
 
   if(document.hidden){
-    if(!music.paused){
-      musicWasPlaying=true;
-      music.pause();
-    }
-  }else if(invitationOpen && musicWasPlaying){
-    music.play().catch(()=>{});
+    musicWasPlaying=false;
+    music.pause();
   }
 
 });
 
-window.addEventListener('pagehide',()=>{
+function stopWeddingMusic(){
   musicWasPlaying=false;
   music.pause();
   music.currentTime=0;
+}
+
+window.addEventListener('blur',stopWeddingMusic);
+window.addEventListener('beforeunload',stopWeddingMusic);
+window.addEventListener('unload',stopWeddingMusic);
+window.addEventListener('pagehide',()=>{
+  stopWeddingMusic();
 });
 
 // COUNTDOWN TO WEDDING DAY
