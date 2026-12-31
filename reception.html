@@ -110,6 +110,38 @@ section{
 }
 .weds{font-family:"Cinzel",serif;font-size:16px;letter-spacing:7px;color:var(--gold);margin:15px}
 .hero p{font-size:22px;line-height:1.7;max-width:650px;margin:0 auto}
+.diya{
+  position:relative;width:130px;height:105px;margin:18px auto 8px;
+  border:0;background:none;color:var(--gold);cursor:pointer;
+}
+.diya-base{
+  position:absolute;left:50%;bottom:8px;width:112px;height:42px;
+  transform:translateX(-50%);
+  background:linear-gradient(135deg,#9d7137,#f1dda3,#9d7137);
+  border:2px solid var(--gold);border-radius:50%;
+  box-shadow:0 8px 25px #0008,inset 0 -8px 12px #7f5427;
+}
+.diya-base:after{
+  content:"";position:absolute;left:50%;top:7px;width:58px;height:18px;
+  transform:translateX(-50%);border-radius:50%;
+  background:#5b351a;box-shadow:inset 0 4px 8px #201006;
+}
+.diya-flame{
+  position:absolute;left:50%;bottom:48px;width:24px;height:44px;
+  transform:translateX(-50%) scale(.4);transform-origin:center bottom;
+  border-radius:70% 30% 60% 40%;opacity:.15;
+  background:radial-gradient(circle at 50% 70%,#fff7b0 0 12%,#ffb21a 30%,#ff5a10 70%,transparent 72%);
+  filter:drop-shadow(0 0 10px #ffad20);
+  transition:.5s ease;
+}
+.diya.lit .diya-flame{
+  opacity:1;transform:translateX(-50%) scale(1);
+  animation:flameDance .9s ease-in-out infinite alternate;
+}
+@keyframes flameDance{
+  from{transform:translateX(-50%) scale(1) rotate(-2deg)}
+  to{transform:translateX(-50%) scale(.92,1.08) rotate(3deg)}
+}
 .btn{
   display:inline-block;margin-top:30px;border:1px solid var(--gold);
   background:linear-gradient(120deg,#a88545,#eed69a,#a88545);color:var(--navy);
@@ -239,7 +271,11 @@ footer .script{font-size:55px;color:var(--lightgold)}
     <div class="gold-line"></div>
     <p>Together with our families, we invite you to witness the beginning of our forever.</p>
     <p style="color:var(--lightgold);margin-top:20px">26 JANUARY 2027</p>
-    <a href="#details" class="btn">EXPLORE OUR INVITATION ↓</a>
+    <button class="diya" type="button" onclick="lightDiya(this)" aria-label="Light the ceremonial diya">
+      <span class="diya-flame"></span>
+      <span class="diya-base"></span>
+    </button>
+    <a href="#details" class="btn" onclick="lightDiya(document.querySelector('.diya'))">EXPLORE OUR INVITATION ↓</a>
   </div>
 </section>
 
@@ -284,7 +320,7 @@ footer .script{font-size:55px;color:var(--lightgold)}
     <h3 class="script" style="font-size:65px;color:var(--lightgold)">Himanshu Gupta</h3>
     <p style="font-size:19px;color:var(--lightgold);max-width:600px;margin:8px auto">Son of Smt. Uma Devi &amp; Shree Radheshyam Ram</p>
   </div>
-  <div class="ornament">♥</div>
+  <div class="weds" style="margin:10px 0;font-size:14px">♥ WEDS ♥</div>
   <div style="margin:35px 0">
     <h3 class="script" style="font-size:65px;color:var(--lightgold)">Shalu Seth</h3>
     <p style="font-size:19px;color:var(--lightgold);max-width:600px;margin:8px auto">Daughter of Smt. Sulekha Devi &amp; Shree Niranjan Kumar Seth</p>
@@ -329,9 +365,17 @@ footer .script{font-size:55px;color:var(--lightgold)}
   <p class="script" style="margin-top:18px">Expecting your gracious presence</p>
 </footer>
 
+<audio id="invitationAudio" preload="none" loop>
+  <source src="https://archive.org/download/vakratunda-mahakaya-jagjit-singh/Vakratunda%20Mahakaya.mp3" type="audio/mpeg">
+</audio>
+
 <script>
 function enterInvitation(){
   document.getElementById("opening").classList.add("hide");
+  document.getElementById("invitationAudio").play().catch(()=>{});
+}
+function lightDiya(diya){
+  diya.classList.add("lit");
 }
 function toggleDoor(door){
   door.classList.toggle("open");
