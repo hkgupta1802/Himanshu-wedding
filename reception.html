@@ -111,23 +111,76 @@ section{
 .weds{font-family:"Cinzel",serif;font-size:16px;letter-spacing:7px;color:var(--gold);margin:15px}
 .hero p{font-size:22px;line-height:1.7;max-width:650px;margin:0 auto}
 .diya{
-  position:relative;width:130px;height:105px;margin:18px auto 8px;
+  position:relative;width:170px;height:180px;margin:12px auto 8px;
   border:0;background:none;color:var(--gold);cursor:pointer;
 }
-.diya-base{
-  position:absolute;left:50%;bottom:8px;width:112px;height:42px;
-  transform:translateX(-50%);
-  background:linear-gradient(135deg,#9d7137,#f1dda3,#9d7137);
-  border:2px solid var(--gold);border-radius:50%;
-  box-shadow:0 8px 25px #0008,inset 0 -8px 12px #7f5427;
+.diya-image{
+  position:absolute;left:50%;bottom:8px;width:170px;height:auto;
+  transform:translateX(-50%);filter:brightness(.78) saturate(.85);
+  transition:.65s ease;
 }
-.diya-base:after{
-  content:"";position:absolute;left:50%;top:7px;width:58px;height:18px;
-  transform:translateX(-50%);border-radius:50%;
-  background:#5b351a;box-shadow:inset 0 4px 8px #201006;
+.diya.lit .diya-image{
+  filter:brightness(1.12) saturate(1.18) drop-shadow(0 10px 18px #ffb21a66);
+  transform:translateX(-50%) scale(1.035);
 }
 .diya-flame{
-  position:absolute;left:50%;bottom:48px;width:24px;height:44px;
+  position:absolute;left:50%;bottom:98px;width:26px;height:48px;
+  transform:translateX(-50%) scale(.3);transform-origin:center bottom;
+  border-radius:70% 30% 60% 40%;opacity:0;
+  background:radial-gradient(circle at 50% 70%,#fff7b0 0 12%,#ffb21a 30%,#ff5a10 70%,transparent 72%);
+  filter:drop-shadow(0 0 14px #ffad20);
+  transition:.5s ease;
+  z-index:3;
+}
+.diya.lit .diya-flame{
+  opacity:1;transform:translateX(-50%) scale(.85);
+  animation:flameDance .9s ease-in-out infinite alternate;
+}
+.diya-base{
+  position:absolute;left:50%;bottom:18px;width:150px;height:48px;
+  transform:translateX(-50%);
+  background:linear-gradient(135deg,#6e4720,#d7b66f 22%,#fff0bd 38%,#9a682e 58%,#e5c887 78%,#70441c);
+  border:2px solid #e9ce8b;border-radius:50%;
+  box-shadow:0 10px 22px #000b,inset 0 -10px 14px #654016,inset 0 8px 12px #fff2a8;
+}
+.diya-base:after{
+  content:"";position:absolute;left:50%;top:7px;width:76px;height:22px;
+  transform:translateX(-50%);border-radius:50%;
+  background:linear-gradient(#4d2a16,#201006);box-shadow:inset 0 5px 10px #120703;
+}
+.diya-base:before{
+  content:"";position:absolute;left:50%;top:38px;width:18px;height:42px;
+  transform:translateX(-50%);
+  background:linear-gradient(90deg,#70441c,#d6b46d,#70441c);
+  border-left:1px solid #f2dba0;border-right:1px solid #70441c;
+  box-shadow:0 10px 10px #0008;
+  z-index:-1;
+}
+.diya-stem{
+  position:absolute;left:50%;bottom:8px;width:76px;height:18px;
+  transform:translateX(-50%);border:2px solid #d7b66f;border-radius:50%;
+  background:linear-gradient(135deg,#70441c,#e5c887,#70441c);
+  box-shadow:0 7px 12px #0008;
+}
+.diya-neck{
+  position:absolute;left:50%;bottom:58px;width:36px;height:82px;
+  transform:translateX(-50%);
+  background:linear-gradient(90deg,#70441c,#efda9a 45%,#9b6a31 72%,#684016);
+  border-left:1px solid #f6e3aa;border-right:1px solid #70441c;
+  border-radius:45% 45% 20% 20%;
+  box-shadow:0 0 16px #d7b66f33;
+}
+.diya-neck:before,
+.diya-neck:after{
+  content:"";position:absolute;left:50%;width:70px;height:22px;
+  transform:translateX(-50%);border:2px solid #d7b66f;border-radius:50%;
+  background:linear-gradient(135deg,#70441c,#efda9a,#70441c);
+  box-shadow:0 5px 10px #0007;
+}
+.diya-neck:before{top:-8px}
+.diya-neck:after{bottom:-8px}
+.diya-flame{
+  position:absolute;left:50%;bottom:132px;width:34px;height:64px;
   transform:translateX(-50%) scale(.4);transform-origin:center bottom;
   border-radius:70% 30% 60% 40%;opacity:.15;
   background:radial-gradient(circle at 50% 70%,#fff7b0 0 12%,#ffb21a 30%,#ff5a10 70%,transparent 72%);
@@ -272,8 +325,8 @@ footer .script{font-size:55px;color:var(--lightgold)}
     <p>Together with our families, we invite you to witness the beginning of our forever.</p>
     <p style="color:var(--lightgold);margin-top:20px">26 JANUARY 2027</p>
     <button class="diya" type="button" onclick="lightDiya(this)" aria-label="Light the ceremonial diya">
-      <span class="diya-flame"></span>
-      <span class="diya-base"></span>
+      <span class="diya-flame" aria-hidden="true"></span>
+      <img class="diya-image" src="assets/royal-diya.jpg" alt="Royal brass diya lamp">
     </button>
     <a href="#details" class="btn" onclick="lightDiya(document.querySelector('.diya'))">EXPLORE OUR INVITATION ↓</a>
   </div>
@@ -365,14 +418,42 @@ footer .script{font-size:55px;color:var(--lightgold)}
   <p class="script" style="margin-top:18px">Expecting your gracious presence</p>
 </footer>
 
-<audio id="invitationAudio" preload="none" loop>
-  <source src="https://archive.org/download/vakratunda-mahakaya-jagjit-singh/Vakratunda%20Mahakaya.mp3" type="audio/mpeg">
-</audio>
+<div id="nitinPlayer" aria-hidden="true" style="position:absolute;width:1px;height:1px;left:-9999px"></div>
 
+<script src="https://www.youtube.com/iframe_api"></script>
 <script>
+let nitinPlayer=null;
+let sarvaStopTimer=null;
+
+function onYouTubeIframeAPIReady(){
+  nitinPlayer=new YT.Player("nitinPlayer",{
+    height:"1",
+    width:"1",
+    videoId:"2D1gB5ydnkw",
+    playerVars:{playsinline:1,rel:0,modestbranding:1},
+    events:{
+      onReady:event=>{},
+      onStateChange:event=>{
+        if(event.data===YT.PlayerState.PLAYING){
+          clearInterval(sarvaStopTimer);
+          sarvaStopTimer=setInterval(()=>{
+            if(nitinPlayer && nitinPlayer.getCurrentTime()>=58){
+              nitinPlayer.pauseVideo();
+              clearInterval(sarvaStopTimer);
+            }
+          },250);
+        }
+      }
+    }
+  });
+}
+
 function enterInvitation(){
   document.getElementById("opening").classList.add("hide");
-  document.getElementById("invitationAudio").play().catch(()=>{});
+  if(nitinPlayer && typeof nitinPlayer.playVideo==="function"){
+    nitinPlayer.seekTo(0,true);
+    nitinPlayer.playVideo();
+  }
 }
 function lightDiya(diya){
   diya.classList.add("lit");
