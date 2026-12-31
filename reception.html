@@ -115,18 +115,31 @@ section{
   border:0;background:none;color:var(--gold);cursor:pointer;
   overflow:visible;
 }
-.royal-diya-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 14px 16px #0009)}
-.royal-diya-svg .flame{
-  opacity:0;transform-box:fill-box;transform-origin:center bottom;
-  transition:opacity .5s ease,filter .5s ease;
+.morkiran-diya-image{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  filter:brightness(.72) contrast(1.05) saturate(.9) drop-shadow(0 18px 16px #000b);
+  transition:.65s ease;
 }
-.royal-diya-svg .wick{opacity:.45}
-.diya.lit .royal-diya-svg .flame{
-  opacity:1;filter:drop-shadow(0 0 7px #ffb52b) drop-shadow(0 0 16px #ff7a00);
-  animation:flameDance .85s ease-in-out infinite alternate;
+.diya.lit .morkiran-diya-image{
+  filter:brightness(1.05) contrast(1.08) saturate(1.12) drop-shadow(0 18px 20px #000d) drop-shadow(0 0 24px #d8942a55);
+  transform:scale(1.018);
 }
-.diya.lit .royal-diya-svg .wick{opacity:1}
-.diya.lit .royal-diya-svg{filter:drop-shadow(0 16px 20px #000a) drop-shadow(0 0 22px #d8942a55)}
+.diya-flames{
+  position:absolute;left:50%;top:31%;width:58%;height:18%;
+  transform:translateX(-50%);
+  opacity:0;transition:opacity .55s ease;
+  background:
+    radial-gradient(ellipse at 50% 85%,#fffbd2 0 4%,#fff16a 5% 9%,#ff9d13 10% 16%,transparent 18%),
+    radial-gradient(ellipse at 24% 78%,#fff16a 0 5%,#ff8a11 6% 12%,transparent 14%),
+    radial-gradient(ellipse at 76% 78%,#fff16a 0 5%,#ff8a11 6% 12%,transparent 14%),
+    radial-gradient(ellipse at 38% 58%,#fff16a 0 4%,#ff8a11 5% 10%,transparent 12%),
+    radial-gradient(ellipse at 62% 58%,#fff16a 0 4%,#ff8a11 5% 10%,transparent 12%);
+  filter:drop-shadow(0 0 8px #ffad20) drop-shadow(0 0 18px #ff7800);
+}
+.diya.lit .diya-flames{
+  opacity:1;
+  animation:flameDance .8s ease-in-out infinite alternate;
+}
 @keyframes flameDance{
   from{transform:scale(.96,1) rotate(-1.5deg)}
   to{transform:scale(1.04,.94) rotate(2deg)}
@@ -261,99 +274,8 @@ footer .script{font-size:55px;color:var(--lightgold)}
     <p>Together with our families, we invite you to witness the beginning of our forever.</p>
     <p style="color:var(--lightgold);margin-top:20px">26 JANUARY 2027</p>
     <button class="diya" type="button" onclick="lightDiya(this)" aria-label="Light the ceremonial seven-wick diya">
-      <svg class="royal-diya-svg" viewBox="0 0 360 430" role="img" aria-label="40 inch Morkiran seven-wick brass stand deepak">
-        <defs>
-          <linearGradient id="morkiranBrass" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#51340f"/>
-            <stop offset=".16" stop-color="#a7792e"/>
-            <stop offset=".34" stop-color="#f2d98d"/>
-            <stop offset=".48" stop-color="#a16d28"/>
-            <stop offset=".68" stop-color="#dab56a"/>
-            <stop offset=".82" stop-color="#704719"/>
-            <stop offset="1" stop-color="#d1a84e"/>
-          </linearGradient>
-          <linearGradient id="morkiranDark" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#e5c879"/>
-            <stop offset=".38" stop-color="#846026"/>
-            <stop offset=".72" stop-color="#3d270f"/>
-            <stop offset="1" stop-color="#b58a3c"/>
-          </linearGradient>
-          <radialGradient id="morkiranFlame">
-            <stop offset="0" stop-color="#fffbe2"/>
-            <stop offset=".18" stop-color="#fff36a"/>
-            <stop offset=".52" stop-color="#ff9d12"/>
-            <stop offset=".82" stop-color="#e34a08"/>
-            <stop offset="1" stop-color="#681506"/>
-          </radialGradient>
-          <filter id="morkiranShadow" x="-40%" y="-30%" width="180%" height="180%">
-            <feDropShadow dx="0" dy="9" stdDeviation="7" flood-color="#000" flood-opacity=".82"/>
-          </filter>
-        </defs>
-
-        <ellipse cx="180" cy="410" rx="118" ry="13" fill="#02050d"/>
-
-        <g filter="url(#morkiranShadow)">
-          <ellipse cx="180" cy="398" rx="108" ry="21" fill="url(#morkiranBrass)" stroke="#dab970" stroke-width="3"/>
-          <ellipse cx="180" cy="390" rx="82" ry="10" fill="#563712" opacity=".82"/>
-          <ellipse cx="180" cy="400" rx="132" ry="14" fill="none" stroke="#9a702d" stroke-width="3"/>
-
-          <path d="M180 379 C151 378 142 364 148 348 C154 332 169 322 180 314 C191 322 206 332 212 348 C218 364 209 378 180 379Z" fill="url(#morkiranDark)" stroke="#d0ad60" stroke-width="3"/>
-          <ellipse cx="180" cy="314" rx="62" ry="15" fill="url(#morkiranBrass)" stroke="#dfc579" stroke-width="3"/>
-
-          <rect x="165" y="166" width="30" height="150" rx="15" fill="url(#morkiranBrass)" stroke="#d7b76d" stroke-width="3"/>
-          <ellipse cx="180" cy="166" rx="48" ry="13" fill="url(#morkiranBrass)" stroke="#dfc579" stroke-width="3"/>
-          <ellipse cx="180" cy="160" rx="31" ry="7" fill="#523516"/>
-
-          <path d="M180 164 C159 160 150 148 154 134 C158 120 170 112 180 108 C190 112 202 120 206 134 C210 148 201 160 180 164Z" fill="url(#morkiranBrass)" stroke="#ddb96a" stroke-width="3"/>
-
-          <ellipse cx="180" cy="108" rx="58" ry="14" fill="url(#morkiranBrass)" stroke="#dfc579" stroke-width="3"/>
-          <ellipse cx="180" cy="101" rx="42" ry="9" fill="#513618"/>
-
-          <path d="M180 103 C148 99 124 96 99 84 C75 73 58 58 47 43 C74 43 97 52 120 66 C144 80 161 88 180 103Z" fill="url(#morkiranBrass)" stroke="#e0c477" stroke-width="3"/>
-          <path d="M180 103 C212 99 236 96 261 84 C285 73 302 58 313 43 C286 43 263 52 240 66 C216 80 199 88 180 103Z" fill="url(#morkiranBrass)" stroke="#e0c477" stroke-width="3"/>
-
-          <ellipse cx="47" cy="43" rx="24" ry="10" transform="rotate(-32 47 43)" fill="url(#morkiranBrass)" stroke="#eccb78" stroke-width="3"/>
-          <ellipse cx="313" cy="43" rx="24" ry="10" transform="rotate(32 313 43)" fill="url(#morkiranBrass)" stroke="#eccb78" stroke-width="3"/>
-
-          <ellipse cx="180" cy="40" rx="32" ry="11" fill="url(#morkiranBrass)" stroke="#e7c875" stroke-width="3"/>
-          <ellipse cx="180" cy="35" rx="18" ry="7" fill="#513618"/>
-          <path d="M180 35 C166 29 161 18 180 4 C199 18 194 29 180 35Z" fill="url(#morkiranBrass)" stroke="#e8c979" stroke-width="3"/>
-
-          <g fill="#382412" opacity=".72">
-            <circle cx="180" cy="101" r="4"/>
-            <circle cx="47" cy="43" r="3"/><circle cx="313" cy="43" r="3"/>
-            <circle cx="180" cy="35" r="3"/><circle cx="180" cy="314" r="4"/>
-          </g>
-
-          <g fill="none" stroke="#f2dda0" stroke-width="1.4" opacity=".65">
-            <path d="M180 380 C187 320 188 225 180 166"/>
-            <path d="M180 100 C170 76 145 58 111 74"/>
-            <path d="M180 100 C190 76 215 58 249 74"/>
-            <path d="M180 101 C150 83 122 76 78 65"/>
-            <path d="M180 101 C210 83 238 76 282 65"/>
-          </g>
-        </g>
-
-        <g class="wick">
-          <path d="M47 41 Q46 35 49 29" fill="none" stroke="#281909" stroke-width="4"/>
-          <path d="M313 41 Q314 35 311 29" fill="none" stroke="#281909" stroke-width="4"/>
-          <path d="M180 33 Q180 25 180 18" fill="none" stroke="#281909" stroke-width="4"/>
-          <path d="M103 82 Q101 74 104 67" fill="none" stroke="#281909" stroke-width="4"/>
-          <path d="M257 82 Q259 74 256 67" fill="none" stroke="#281909" stroke-width="4"/>
-          <path d="M80 61 Q78 53 81 46" fill="none" stroke="#281909" stroke-width="4"/>
-          <path d="M280 61 Q282 53 279 46" fill="none" stroke="#281909" stroke-width="4"/>
-        </g>
-
-        <g class="flame" fill="url(#morkiranFlame)">
-          <path d="M45 28 C36 15 47 5 53 -2 C55 12 59 20 51 29Z"/>
-          <path d="M315 28 C306 15 317 5 323 -2 C325 12 329 20 321 29Z"/>
-          <path d="M180 17 C171 4 182 -7 188 -14 C190 0 194 8 186 18Z"/>
-          <path d="M101 66 C93 53 104 42 110 35 C112 49 116 57 108 67Z"/>
-          <path d="M259 66 C251 53 262 42 268 35 C270 49 274 57 266 67Z"/>
-          <path d="M78 45 C70 32 81 21 87 14 C89 28 93 36 85 46Z"/>
-          <path d="M282 45 C274 32 285 21 291 14 C293 28 297 36 289 46Z"/>
-        </g>
-      </svg>
+      <img class="morkiran-diya-image" src="assets/morkiran-diya.png" alt="40 Inch Morkiran Brass Stand Deepak with 7 Wicks">
+      <span class="diya-flames" aria-hidden="true"></span>
     </button>
     <a href="#details" class="btn" onclick="lightDiya(document.querySelector('.diya'))">EXPLORE OUR INVITATION ↓</a>
   </div>
