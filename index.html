@@ -284,7 +284,7 @@ section {
   max-width:900px;
   margin:30px auto 25px;
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap:18px;
   perspective:1000px;
 }
@@ -496,6 +496,65 @@ section {
   letter-spacing:1px;
 }
 
+.dress-code-link {
+  color:inherit;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:4px;
+  cursor:pointer;
+}
+
+.dress-code-link:hover,
+.dress-code-link:focus-visible {
+  color:#fff;
+  filter:drop-shadow(0 0 8px #fff8);
+  outline:none;
+}
+
+#dressThemeOverlay {
+  position:fixed;
+  top:50%;
+  left:50%;
+  width:min(280px,calc(100vw - 40px));
+  height:280px;
+  z-index:1500;
+  display:none;
+  align-items:flex-end;
+  justify-content:center;
+  padding:18px;
+  transform:translate(-50%,-50%);
+  border:2px solid var(--lightgold);
+  border-radius:8px;
+  box-shadow:0 20px 60px #000c;
+  transition:background .35s ease,opacity .25s ease;
+}
+
+#dressThemeOverlay.visible {
+  display:flex;
+}
+
+#dressThemeOverlay.lavender {
+  background:linear-gradient(135deg,#9a7eb5ee,#d8c3e9ee);
+  color:#2d1838;
+}
+
+#dressThemeOverlay.green {
+  background:linear-gradient(135deg,#2f7650ee,#91c49fee);
+  color:#10291a;
+}
+
+#dressThemeOverlay button {
+  border:1px solid currentColor;
+  background:#fff8;
+  color:inherit;
+  padding:10px 16px;
+  font-family:'Cinzel',serif;
+  font-size:12px;
+  letter-spacing:1px;
+  cursor:pointer;
+  box-shadow:0 8px 25px #0004;
+}
+
 .gallery {
   max-width:1050px;
   margin:35px auto;
@@ -604,6 +663,9 @@ footer .script {
 <body>
 
 <div id="particles"></div>
+<div id="dressThemeOverlay" aria-live="polite" aria-label="Dress code color preview">
+  <button type="button" onclick="clearDressTheme()">CLOSE COLOR PREVIEW</button>
+</div>
 
 <!-- CINEMATIC OPENING -->
 
@@ -707,6 +769,13 @@ footer .script {
       <div class="door-content">
         <strong>25.01.2027<br>SANGEET</strong>
         <span>Starts at<br>6:00 PM</span>
+      </div>
+      <div class="door-panel"><span aria-hidden="true"></span></div>
+    </button>
+    <button class="wedding-door" type="button" onclick="toggleDoor(this)" aria-label="Open Haldi details">
+      <div class="door-content">
+        <strong>26.01.2027<br>HALDI</strong>
+        <span>Starts at<br>11:00 AM</span>
       </div>
       <div class="door-panel"><span aria-hidden="true"></span></div>
     </button>
@@ -815,29 +884,6 @@ footer .script {
 
 </section>
 
-<!-- HALDI -->
-
-<section class="celebration-section" id="haldi">
-  <p class="subheading">25 JANUARY 2027 • HALDI CEREMONY</p>
-  <h2 class="heading">The Golden Glow</h2>
-  <div class="ornament">◇ · ❋ · ◇</div>
-
-  <div class="celebration-grid reverse">
-    <img class="celebration-photo"
-      onclick="openPhoto(this)"
-      src="haldi-couple.jpg"
-      alt="Traditional Indian Haldi ceremony with the bride and groom, family and yellow floral decorations">
-    <div class="celebration-copy">
-      <h3>Haldi, Hugs &amp; Happiness</h3>
-      <p>
-        Come wrapped in sunshine and blessings for a joyful
-        celebration filled with turmeric, laughter and warm wishes.
-      </p>
-      <span class="event-time">DRESS CODE • LAVENDER</span>
-    </div>
-  </div>
-</section>
-
 <!-- MEHENDI -->
 
 <section class="celebration-section" id="mehendi">
@@ -856,7 +902,7 @@ footer .script {
         Come, paint the day with laughter, music and beautiful
         traditions as intricate mehendi brings our celebration to life.
       </p>
-      <span class="event-time">MEHENDI • STARTS 11:00 AM • DRESS CODE: GREEN</span>
+      <span class="event-time">MEHENDI • STARTS 11:00 AM • DRESS CODE: <a class="dress-code-link" href="#green" onclick="applyDressTheme('green'); return false;">GREEN</a></span>
     </div>
   </div>
 </section>
@@ -871,7 +917,7 @@ footer .script {
   <div class="celebration-grid reverse">
     <img class="celebration-photo"
       onclick="openPhoto(this)"
-      src="sangeet-night.jpg"
+      src="assets/sangeet-night.jpg"
       alt="Indian wedding couple dancing at a realistic nighttime Sangeet">
     <div class="celebration-copy">
       <h3>The Sangeet Soirée</h3>
@@ -880,6 +926,29 @@ footer .script {
         a starry night of dance, smiles and joyful family performances.
       </p>
       <span class="event-time">SANGEET • STARTS 6:00 PM</span>
+    </div>
+  </div>
+</section>
+
+<!-- HALDI -->
+
+<section class="celebration-section" id="haldi">
+  <p class="subheading">26 JANUARY 2027 • 11:00 AM</p>
+  <h2 class="heading">The Golden Glow</h2>
+  <div class="ornament">◇ · ❋ · ◇</div>
+
+  <div class="celebration-grid reverse">
+    <img class="celebration-photo"
+      onclick="openPhoto(this)"
+      src="assets/haldi-couple.jpg"
+      alt="Traditional Indian Haldi ceremony with the bride and groom, family and yellow floral decorations">
+    <div class="celebration-copy">
+      <h3>Haldi, Hugs &amp; Happiness</h3>
+      <p>
+        Come wrapped in sunshine and blessings for a joyful
+        celebration filled with turmeric, laughter and warm wishes.
+      </p>
+      <span class="event-time">HALDI • STARTS 11:00 AM • DRESS CODE: <a class="dress-code-link" href="#lavender" onclick="applyDressTheme('lavender'); return false;">LAVENDER</a></span>
     </div>
   </div>
 </section>
@@ -1122,9 +1191,39 @@ function closePhoto(){
 
 }
 
+function applyDressTheme(theme){
+
+  const overlay=document.getElementById('dressThemeOverlay');
+  overlay.classList.remove('lavender','green','visible');
+  void overlay.offsetWidth;
+  overlay.classList.add(theme,'visible');
+
+}
+
+function clearDressTheme(){
+
+  const overlay=document.getElementById('dressThemeOverlay');
+  overlay.classList.remove('lavender','green','visible');
+
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+
+  const photoVersion='20261231';
+
+  document.querySelectorAll('.celebration-photo').forEach(photo=>{
+    const separator=photo.src.includes('?')?'&':'?';
+    photo.src=photo.src+separator+'v='+photoVersion;
+  });
+
+});
+
 document.addEventListener('keydown',e=>{
 
-  if(e.key==='Escape') closePhoto();
+  if(e.key==='Escape'){
+    closePhoto();
+    clearDressTheme();
+  }
 
 });
 
