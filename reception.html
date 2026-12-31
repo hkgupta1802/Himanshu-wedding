@@ -261,80 +261,97 @@ footer .script{font-size:55px;color:var(--lightgold)}
     <p>Together with our families, we invite you to witness the beginning of our forever.</p>
     <p style="color:var(--lightgold);margin-top:20px">26 JANUARY 2027</p>
     <button class="diya" type="button" onclick="lightDiya(this)" aria-label="Light the ceremonial diya">
-      <svg class="royal-diya-svg" viewBox="0 0 360 250" role="img" aria-label="Royal ornate brass diya">
+      <svg class="royal-diya-svg" viewBox="0 0 360 250" role="img" aria-label="Traditional ancestral brass kuthu vilakku">
         <defs>
-          <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#6f4017"/>
-            <stop offset=".18" stop-color="#d5aa50"/>
-            <stop offset=".38" stop-color="#fff1af"/>
-            <stop offset=".55" stop-color="#a66c25"/>
-            <stop offset=".78" stop-color="#f1cf78"/>
-            <stop offset="1" stop-color="#704018"/>
+          <linearGradient id="ancientBrass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3d240f"/>
+            <stop offset=".12" stop-color="#9a6727"/>
+            <stop offset=".28" stop-color="#d5ad5b"/>
+            <stop offset=".43" stop-color="#f1da94"/>
+            <stop offset=".58" stop-color="#80602c"/>
+            <stop offset=".78" stop-color="#c79a48"/>
+            <stop offset="1" stop-color="#40250e"/>
           </linearGradient>
-          <linearGradient id="deepBrass" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#e0b85e"/>
-            <stop offset=".5" stop-color="#8a5420"/>
-            <stop offset="1" stop-color="#4b2810"/>
+          <linearGradient id="antiqueDark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#d2a956"/>
+            <stop offset=".45" stop-color="#76501f"/>
+            <stop offset="1" stop-color="#33200f"/>
           </linearGradient>
-          <radialGradient id="flameGlow">
-            <stop offset="0" stop-color="#fffbd0"/>
-            <stop offset=".25" stop-color="#fff06a"/>
-            <stop offset=".58" stop-color="#ff9d18"/>
-            <stop offset="1" stop-color="#e94a08"/>
+          <radialGradient id="oilGlow">
+            <stop offset="0" stop-color="#fffbe5"/>
+            <stop offset=".18" stop-color="#fff17b"/>
+            <stop offset=".48" stop-color="#f4a51a"/>
+            <stop offset=".78" stop-color="#d94b0b"/>
+            <stop offset="1" stop-color="#7d1d05"/>
           </radialGradient>
+          <filter id="metalShadow" x="-30%" y="-30%" width="160%" height="180%">
+            <feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#000" flood-opacity=".75"/>
+          </filter>
         </defs>
 
-        <ellipse cx="180" cy="225" rx="82" ry="14" fill="#050914"/>
-        <ellipse cx="180" cy="218" rx="72" ry="20" fill="url(#brass)" stroke="#f4d98a" stroke-width="2"/>
-        <ellipse cx="180" cy="213" rx="49" ry="10" fill="#704018" opacity=".7"/>
-        <path d="M180 211 C168 201 168 190 180 181 C192 190 192 201 180 211Z" fill="url(#brass)" stroke="#f2d78f" stroke-width="1.5"/>
-        <path d="M180 184 C161 176 159 163 180 151 C201 163 199 176 180 184Z" fill="url(#deepBrass)" stroke="#dcb962" stroke-width="2"/>
+        <ellipse cx="180" cy="235" rx="94" ry="12" fill="#030712" opacity=".9"/>
 
-        <g fill="url(#brass)" stroke="#edcf82" stroke-width="2">
-          <path d="M180 163 C155 163 137 151 112 155 C92 159 75 172 58 191 C86 205 116 190 141 176 C155 169 168 166 180 163Z"/>
-          <path d="M180 163 C205 163 223 151 248 155 C268 159 285 172 302 191 C274 205 244 190 219 176 C205 169 192 166 180 163Z"/>
-          <path d="M180 153 C150 151 130 143 112 127 C98 115 92 103 88 91 C117 94 137 105 154 124 C165 136 172 144 180 153Z"/>
-          <path d="M180 153 C210 151 230 143 248 127 C262 115 268 103 272 91 C243 94 223 105 206 124 C195 136 188 144 180 153Z"/>
+        <g filter="url(#metalShadow)">
+          <ellipse cx="180" cy="224" rx="72" ry="16" fill="url(#ancientBrass)" stroke="#d0a958" stroke-width="2"/>
+          <ellipse cx="180" cy="219" rx="55" ry="9" fill="#5f3d1b" opacity=".75"/>
+          <ellipse cx="180" cy="226" rx="94" ry="11" fill="none" stroke="#977035" stroke-width="2"/>
+          <path d="M180 208 C172 218 171 224 180 232 C189 224 188 218 180 208Z" fill="url(#ancientBrass)"/>
+
+          <path d="M180 206 C163 205 156 194 159 181 C162 168 172 158 180 150 C188 158 198 168 201 181 C204 194 197 205 180 206Z" fill="url(#antiqueDark)" stroke="#c69b4d" stroke-width="2"/>
+          <ellipse cx="180" cy="207" rx="43" ry="11" fill="url(#ancientBrass)" stroke="#dcb764" stroke-width="2"/>
+          <ellipse cx="180" cy="202" rx="29" ry="7" fill="#4a3017"/>
+
+          <path d="M180 151 C170 148 168 137 172 126 C176 115 180 107 180 107 C180 107 184 115 188 126 C192 137 190 148 180 151Z" fill="url(#ancientBrass)" stroke="#d6b461" stroke-width="2"/>
+
+          <ellipse cx="180" cy="123" rx="50" ry="13" fill="url(#ancientBrass)" stroke="#dab969" stroke-width="2"/>
+          <ellipse cx="180" cy="119" rx="36" ry="8" fill="#5a3918"/>
+
+          <path d="M180 117 C166 115 158 105 159 91 C160 76 168 65 180 57 C192 65 200 76 201 91 C202 105 194 115 180 117Z" fill="url(#ancientBrass)" stroke="#dcb768" stroke-width="2"/>
+          <ellipse cx="180" cy="58" rx="28" ry="9" fill="url(#ancientBrass)" stroke="#e2c873" stroke-width="2"/>
+
+          <path d="M180 59 C174 48 174 38 180 28 C186 38 186 48 180 59Z" fill="url(#ancientBrass)" stroke="#dfc16d" stroke-width="2"/>
+          <ellipse cx="180" cy="27" rx="14" ry="7" fill="url(#ancientBrass)" stroke="#e9cd7b" stroke-width="2"/>
+
+          <path d="M172 122 C150 112 128 103 108 88 C96 79 89 69 84 56 C108 61 128 71 145 88 C158 101 168 108 180 117Z" fill="url(#ancientBrass)" stroke="#d3ad59" stroke-width="2"/>
+          <path d="M188 122 C210 112 232 103 252 88 C264 79 271 69 276 56 C252 61 232 71 215 88 C202 101 192 108 180 117Z" fill="url(#ancientBrass)" stroke="#d3ad59" stroke-width="2"/>
+
+          <ellipse cx="84" cy="56" rx="16" ry="7" transform="rotate(-38 84 56)" fill="url(#ancientBrass)" stroke="#e4c979" stroke-width="2"/>
+          <ellipse cx="276" cy="56" rx="16" ry="7" transform="rotate(38 276 56)" fill="url(#ancientBrass)" stroke="#e4c979" stroke-width="2"/>
+
+          <path d="M159 181 C131 171 106 166 82 153 C67 145 59 136 55 127 C79 128 102 137 125 150 C143 160 153 168 180 181Z" fill="url(#ancientBrass)" stroke="#d2ad5d" stroke-width="2"/>
+          <path d="M201 181 C229 171 254 166 278 153 C293 145 301 136 305 127 C281 128 258 137 235 150 C217 160 207 168 180 181Z" fill="url(#ancientBrass)" stroke="#d2ad5d" stroke-width="2"/>
+          <ellipse cx="55" cy="126" rx="18" ry="8" transform="rotate(-28 55 126)" fill="url(#ancientBrass)" stroke="#e1c477" stroke-width="2"/>
+          <ellipse cx="305" cy="126" rx="18" ry="8" transform="rotate(28 305 126)" fill="url(#ancientBrass)" stroke="#e1c477" stroke-width="2"/>
+
+          <g fill="#17100a" opacity=".65">
+            <circle cx="180" cy="176" r="3"/><circle cx="180" cy="111" r="3"/>
+            <circle cx="84" cy="56" r="2.5"/><circle cx="276" cy="56" r="2.5"/>
+            <circle cx="55" cy="126" r="2.5"/><circle cx="305" cy="126" r="2.5"/>
+          </g>
+
+          <g fill="none" stroke="#f3df9e" stroke-width="1" opacity=".65">
+            <path d="M180 212 C186 185 188 153 180 132"/>
+            <path d="M89 66 C112 80 135 96 159 115"/>
+            <path d="M271 66 C248 80 225 96 201 115"/>
+            <path d="M62 131 C92 145 126 160 160 177"/>
+            <path d="M298 131 C268 145 234 160 200 177"/>
+          </g>
         </g>
-
-        <g fill="#fff1bd" stroke="#a26b29" stroke-width="1">
-          <ellipse cx="59" cy="190" rx="22" ry="8" transform="rotate(-12 59 190)"/>
-          <ellipse cx="301" cy="190" rx="22" ry="8" transform="rotate(12 301 190)"/>
-          <ellipse cx="91" cy="93" rx="18" ry="7" transform="rotate(-38 91 93)"/>
-          <ellipse cx="269" cy="93" rx="18" ry="7" transform="rotate(38 269 93)"/>
-        </g>
-
-        <ellipse cx="180" cy="151" rx="58" ry="18" fill="url(#brass)" stroke="#f2d78f" stroke-width="2"/>
-        <ellipse cx="180" cy="146" rx="43" ry="10" fill="#553114"/>
-        <circle cx="180" cy="146" r="7" fill="#f4df9b"/>
-
-        <path d="M180 139 C157 137 150 122 155 108 C160 96 170 88 180 83 C190 88 200 96 205 108 C210 122 203 137 180 139Z" fill="url(#brass)" stroke="#f1d58a" stroke-width="2"/>
-        <ellipse cx="180" cy="82" rx="29" ry="9" fill="url(#brass)" stroke="#f4df9a" stroke-width="2"/>
-        <ellipse cx="180" cy="77" rx="18" ry="7" fill="#553114"/>
-
-        <path d="M180 79 C173 65 178 45 180 26 C182 45 187 65 180 79Z" fill="url(#brass)" stroke="#f4df9a" stroke-width="2"/>
-        <ellipse cx="180" cy="24" rx="13" ry="7" fill="url(#brass)" stroke="#f4df9a" stroke-width="2"/>
 
         <g class="wick">
-          <path d="M59 182 Q59 176 61 169" fill="none" stroke="#251208" stroke-width="3"/>
-          <path d="M301 182 Q301 176 299 169" fill="none" stroke="#251208" stroke-width="3"/>
-          <path d="M91 86 Q91 80 94 74" fill="none" stroke="#251208" stroke-width="3"/>
-          <path d="M269 86 Q269 80 266 74" fill="none" stroke="#251208" stroke-width="3"/>
-          <path d="M180 139 Q180 132 180 124" fill="none" stroke="#251208" stroke-width="3"/>
+          <path d="M84 54 Q82 49 85 44" fill="none" stroke="#271709" stroke-width="3"/>
+          <path d="M276 54 Q278 49 275 44" fill="none" stroke="#271709" stroke-width="3"/>
+          <path d="M55 124 Q53 119 57 114" fill="none" stroke="#271709" stroke-width="3"/>
+          <path d="M305 124 Q307 119 303 114" fill="none" stroke="#271709" stroke-width="3"/>
+          <path d="M180 116 Q180 108 180 101" fill="none" stroke="#271709" stroke-width="3"/>
         </g>
 
-        <g class="flame" fill="url(#flameGlow)">
-          <path d="M56 168 C47 154 58 143 64 136 C66 150 72 157 61 169Z"/>
-          <path d="M304 168 C295 154 306 143 312 136 C314 150 320 157 309 169Z"/>
-          <path d="M88 73 C79 59 91 48 97 41 C99 55 104 62 94 74Z"/>
-          <path d="M272 73 C263 59 275 48 281 41 C283 55 288 62 278 74Z"/>
-          <path d="M180 123 C171 109 183 98 189 91 C191 105 196 112 186 124Z"/>
-        </g>
-
-        <g fill="#6d421c" opacity=".9">
-          <circle cx="180" cy="182" r="5"/><circle cx="180" cy="146" r="4"/>
-          <circle cx="59" cy="190" r="3"/><circle cx="301" cy="190" r="3"/>
-          <circle cx="91" cy="93" r="3"/><circle cx="269" cy="93" r="3"/>
+        <g class="flame" fill="url(#oilGlow)">
+          <path d="M82 43 C74 31 83 21 88 15 C90 27 94 34 87 44Z"/>
+          <path d="M278 43 C270 31 279 21 284 15 C286 27 290 34 283 44Z"/>
+          <path d="M53 113 C45 101 54 91 59 85 C61 97 65 104 58 114Z"/>
+          <path d="M307 113 C299 101 308 91 313 85 C315 97 319 104 312 114Z"/>
+          <path d="M180 100 C172 86 181 74 187 67 C189 81 193 89 185 101Z"/>
         </g>
       </svg>
     </button>
