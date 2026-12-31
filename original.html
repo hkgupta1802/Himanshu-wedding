@@ -1037,13 +1037,12 @@ footer .script {
 
 <!-- MUSIC -->
 
-<audio id="weddingMusic" loop preload="none">
-  <source src="mangalam-bhagwan-vishnu.mp3" type="audio/mpeg">
-</audio>
+<div id="mangalamPlayer" aria-hidden="true" style="position:absolute;width:1px;height:1px;left:-9999px"></div>
 
 <button id="musicButton" class="hidden" onclick="toggleMusic()"
 aria-label="Toggle wedding music">♫</button>
 
+<script src="https://www.youtube.com/iframe_api"></script>
 <script>
 
 // GOLDEN PARTICLES
@@ -1064,10 +1063,31 @@ for(let i=0;i<35;i++){
 
 // ENTER INVITATION
 
-const music=document.getElementById('weddingMusic');
 const musicButton=document.getElementById('musicButton');
 let invitationOpen=false;
 let musicWasPlaying=false;
+let mangalamPlayer=null;
+
+function onYouTubeIframeAPIReady(){
+  mangalamPlayer=new YT.Player('mangalamPlayer',{
+    height:'1',
+    width:'1',
+    videoId:'pAbbsaP7f3I',
+    playerVars:{playsinline:1,rel:0,modestbranding:1,loop:1,playlist:'pAbbsaP7f3I'},
+    events:{
+      onReady:()=>{},
+      onStateChange:event=>{
+        if(event.data===YT.PlayerState.PLAYING){
+          musicWasPlaying=true;
+          musicButton.textContent='♫';
+        }else if(event.data===YT.PlayerState.PAUSED){
+          musicWasPlaying=false;
+          musicButton.textContent='♪';
+        }
+      }
+    }
+  });
+}
 
 function enterInvitation(){
 
@@ -1075,12 +1095,12 @@ function enterInvitation(){
   invitationOpen=true;
   musicButton.classList.remove('hidden');
 
-  music.play().then(()=>{
-    musicWasPlaying=true;
-    musicButton.textContent='♫';
-  }).catch(()=>{
+  if(mangalamPlayer && typeof mangalamPlayer.playVideo==='function'){
+    mangalamPlayer.seekTo(0,true);
+    mangalamPlayer.playVideo();
+  }else{
     musicButton.textContent='♪';
-  });
+  }
 
 }
 
@@ -1101,19 +1121,16 @@ function toggleMusic(){
 
   if(!invitationOpen) return;
 
-  if(music.paused){
+  if(!mangalamPlayer) return;
 
-    music.play().then(()=>{
-      musicWasPlaying=true;
-      musicButton.textContent='♫';
-    }).catch(()=>{});
-
-  }else{
-
-    music.pause();
+  if(mangalamPlayer.getPlayerState()===YT.PlayerState.PLAYING){
+    mangalamPlayer.pauseVideo();
     musicWasPlaying=false;
     musicButton.textContent='♪';
-
+  }else{
+    mangalamPlayer.playVideo();
+    musicWasPlaying=true;
+    musicButton.textContent='♫';
   }
 
 }
@@ -1122,15 +1139,17 @@ document.addEventListener('visibilitychange',()=>{
 
   if(document.hidden){
     musicWasPlaying=false;
-    music.pause();
+    if(mangalamPlayer) mangalamPlayer.pauseVideo();
   }
 
 });
 
 function stopWeddingMusic(){
   musicWasPlaying=false;
-  music.pause();
-  music.currentTime=0;
+  if(mangalamPlayer){
+    mangalamPlayer.pauseVideo();
+    mangalamPlayer.seekTo(0,true);
+  }
 }
 
 window.addEventListener('blur',stopWeddingMusic);
