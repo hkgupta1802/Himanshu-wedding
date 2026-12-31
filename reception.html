@@ -111,7 +111,7 @@ section{
 .weds{font-family:"Cinzel",serif;font-size:16px;letter-spacing:7px;color:var(--gold);margin:15px}
 .hero p{font-size:22px;line-height:1.7;max-width:650px;margin:0 auto}
 .diya{
-  position:relative;width:min(360px,86vw);height:250px;margin:12px auto 8px;
+  position:relative;width:min(280px,86vw);height:330px;margin:12px auto 8px;
   border:0;background:none;color:var(--gold);cursor:pointer;
   overflow:visible;
 }
@@ -261,7 +261,7 @@ footer .script{font-size:55px;color:var(--lightgold)}
     <p>Together with our families, we invite you to witness the beginning of our forever.</p>
     <p style="color:var(--lightgold);margin-top:20px">26 JANUARY 2027</p>
     <button class="diya" type="button" onclick="lightDiya(this)" aria-label="Light the ceremonial diya">
-      <svg class="royal-diya-svg" viewBox="0 0 360 250" role="img" aria-label="Traditional ancestral brass kuthu vilakku">
+      <svg class="royal-diya-svg" viewBox="0 0 360 390" role="img" aria-label="Traditional seven-wick Morkiran brass stand deepak">
         <defs>
           <linearGradient id="ancientBrass" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stop-color="#3d240f"/>
@@ -292,6 +292,12 @@ footer .script{font-size:55px;color:var(--lightgold)}
         <ellipse cx="180" cy="235" rx="94" ry="12" fill="#030712" opacity=".9"/>
 
         <g filter="url(#metalShadow)">
+          <ellipse cx="180" cy="355" rx="82" ry="15" fill="url(#ancientBrass)" stroke="#d8b66a" stroke-width="2"/>
+          <ellipse cx="180" cy="350" rx="58" ry="8" fill="#5b3a18" opacity=".7"/>
+          <path d="M180 340 C158 336 152 322 158 308 C164 294 176 286 180 286 C184 286 196 294 202 308 C208 322 202 336 180 340Z" fill="url(#ancientBrass)" stroke="#dab969" stroke-width="2"/>
+          <ellipse cx="180" cy="286" rx="38" ry="10" fill="url(#ancientBrass)" stroke="#e2c873" stroke-width="2"/>
+          <rect x="171" y="228" width="18" height="125" rx="9" fill="url(#ancientBrass)" stroke="#d3b361" stroke-width="2"/>
+          <ellipse cx="180" cy="230" rx="48" ry="12" fill="url(#ancientBrass)" stroke="#e2c873" stroke-width="2"/>
           <ellipse cx="180" cy="224" rx="72" ry="16" fill="url(#ancientBrass)" stroke="#d0a958" stroke-width="2"/>
           <ellipse cx="180" cy="219" rx="55" ry="9" fill="#5f3d1b" opacity=".75"/>
           <ellipse cx="180" cy="226" rx="94" ry="11" fill="none" stroke="#977035" stroke-width="2"/>
@@ -444,45 +450,21 @@ footer .script{font-size:55px;color:var(--lightgold)}
   <p class="script" style="margin-top:18px">Expecting your gracious presence</p>
 </footer>
 
-<div id="nitinPlayer" aria-hidden="true" style="position:absolute;width:1px;height:1px;left:-9999px"></div>
+<audio id="vakratundaAudio" preload="none" loop>
+  <source src="vakratunda-mahakaya.mp3" type="audio/mpeg">
+</audio>
 
-<script src="https://www.youtube.com/iframe_api"></script>
 <script>
-let nitinPlayer=null;
-let sarvaStopTimer=null;
-
-function onYouTubeIframeAPIReady(){
-  nitinPlayer=new YT.Player("nitinPlayer",{
-    height:"1",
-    width:"1",
-    videoId:"2D1gB5ydnkw",
-    playerVars:{playsinline:1,rel:0,modestbranding:1},
-    events:{
-      onReady:event=>{},
-      onStateChange:event=>{
-        if(event.data===YT.PlayerState.PLAYING){
-          clearInterval(sarvaStopTimer);
-          sarvaStopTimer=setInterval(()=>{
-            if(nitinPlayer && nitinPlayer.getCurrentTime()>=58){
-              nitinPlayer.pauseVideo();
-              clearInterval(sarvaStopTimer);
-            }
-          },250);
-        }
-      }
-    }
-  });
-}
-
 function enterInvitation(){
   document.getElementById("opening").classList.add("hide");
-  if(nitinPlayer && typeof nitinPlayer.playVideo==="function"){
-    nitinPlayer.seekTo(0,true);
-    nitinPlayer.playVideo();
-  }
+  const audio=document.getElementById("vakratundaAudio");
+  audio.loop=true;
+  audio.play().catch(()=>{});
 }
 function lightDiya(diya){
   diya.classList.add("lit");
+  const audio=document.getElementById("vakratundaAudio");
+  if(audio.paused) audio.play().catch(()=>{});
 }
 function toggleDoor(door){
   door.classList.toggle("open");
