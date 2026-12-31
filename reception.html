@@ -115,29 +115,22 @@ section{
   border:0;background:none;color:var(--gold);cursor:pointer;
   overflow:visible;
 }
-.morkiran-diya-image{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
-  filter:brightness(.72) contrast(1.05) saturate(.9) drop-shadow(0 18px 16px #000b);
+.morkiran-diya-svg{
+  position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+  filter:drop-shadow(0 18px 16px #000b);
   transition:.65s ease;
 }
-.diya.lit .morkiran-diya-image{
-  filter:brightness(1.05) contrast(1.08) saturate(1.12) drop-shadow(0 18px 20px #000d) drop-shadow(0 0 24px #d8942a55);
+.morkiran-diya-svg .flame{
+  opacity:0;transform-box:fill-box;transform-origin:center bottom;
+  transition:opacity .55s ease,filter .55s ease;
+}
+.diya.lit .morkiran-diya-svg{
+  filter:drop-shadow(0 18px 20px #000d) drop-shadow(0 0 24px #d8942a55);
   transform:scale(1.018);
 }
-.diya-flames{
-  position:absolute;left:50%;top:31%;width:58%;height:18%;
-  transform:translateX(-50%);
-  opacity:0;transition:opacity .55s ease;
-  background:
-    radial-gradient(ellipse at 50% 85%,#fffbd2 0 4%,#fff16a 5% 9%,#ff9d13 10% 16%,transparent 18%),
-    radial-gradient(ellipse at 24% 78%,#fff16a 0 5%,#ff8a11 6% 12%,transparent 14%),
-    radial-gradient(ellipse at 76% 78%,#fff16a 0 5%,#ff8a11 6% 12%,transparent 14%),
-    radial-gradient(ellipse at 38% 58%,#fff16a 0 4%,#ff8a11 5% 10%,transparent 12%),
-    radial-gradient(ellipse at 62% 58%,#fff16a 0 4%,#ff8a11 5% 10%,transparent 12%);
-  filter:drop-shadow(0 0 8px #ffad20) drop-shadow(0 0 18px #ff7800);
-}
-.diya.lit .diya-flames{
+.diya.lit .morkiran-diya-svg .flame{
   opacity:1;
+  filter:drop-shadow(0 0 5px #ffd25a) drop-shadow(0 0 13px #ff7a00);
   animation:flameDance .8s ease-in-out infinite alternate;
 }
 @keyframes flameDance{
@@ -274,8 +267,104 @@ footer .script{font-size:55px;color:var(--lightgold)}
     <p>Together with our families, we invite you to witness the beginning of our forever.</p>
     <p style="color:var(--lightgold);margin-top:20px">26 JANUARY 2027</p>
     <button class="diya" type="button" onclick="lightDiya(this)" aria-label="Light the ceremonial seven-wick diya">
-      <img class="morkiran-diya-image" src="assets/morkiran-diya.png" alt="40 Inch Morkiran Brass Stand Deepak with 7 Wicks">
-      <span class="diya-flames" aria-hidden="true"></span>
+      <svg class="morkiran-diya-svg" viewBox="0 0 700 700" role="img" aria-label="40 Inch Morkiran Brass Stand Deepak">
+        <defs>
+          <linearGradient id="morkiranGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#5b390f"/>
+            <stop offset=".16" stop-color="#d2a94d"/>
+            <stop offset=".34" stop-color="#fff1a8"/>
+            <stop offset=".52" stop-color="#9d6821"/>
+            <stop offset=".72" stop-color="#e5c56e"/>
+            <stop offset="1" stop-color="#5a3811"/>
+          </linearGradient>
+          <linearGradient id="morkiranStem" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#684510"/>
+            <stop offset=".28" stop-color="#e3bf62"/>
+            <stop offset=".48" stop-color="#fff0a1"/>
+            <stop offset=".68" stop-color="#a87527"/>
+            <stop offset="1" stop-color="#55330c"/>
+          </linearGradient>
+          <radialGradient id="flameColor">
+            <stop offset="0" stop-color="#fffbe0"/>
+            <stop offset=".25" stop-color="#fff16a"/>
+            <stop offset=".62" stop-color="#ff9d12"/>
+            <stop offset="1" stop-color="#d84608"/>
+          </radialGradient>
+          <filter id="lampShadow" x="-30%" y="-30%" width="160%" height="180%">
+            <feDropShadow dx="0" dy="12" stdDeviation="9" flood-color="#000" flood-opacity=".75"/>
+          </filter>
+        </defs>
+
+        <ellipse cx="350" cy="655" rx="116" ry="18" fill="#24170a" opacity=".7"/>
+        <g filter="url(#lampShadow)">
+          <ellipse cx="350" cy="628" rx="132" ry="38" fill="url(#morkiranGold)" stroke="#f1d47e" stroke-width="5"/>
+          <ellipse cx="350" cy="613" rx="92" ry="20" fill="#694514" opacity=".78"/>
+
+          <path d="M350 607 C314 606 295 584 308 557 C322 528 338 512 350 499 C362 512 378 528 392 557 C405 584 386 606 350 607Z" fill="url(#morkiranGold)" stroke="#ebcd72" stroke-width="5"/>
+          <ellipse cx="350" cy="500" rx="72" ry="20" fill="url(#morkiranStem)" stroke="#edcf78" stroke-width="5"/>
+
+          <rect x="331" y="285" width="38" height="220" rx="19" fill="url(#morkiranStem)" stroke="#dab665" stroke-width="5"/>
+          <ellipse cx="350" cy="285" rx="62" ry="18" fill="url(#morkiranGold)" stroke="#f0d47a" stroke-width="5"/>
+
+          <ellipse cx="350" cy="276" rx="154" ry="34" fill="url(#morkiranGold)" stroke="#edcf78" stroke-width="7"/>
+          <ellipse cx="350" cy="260" rx="118" ry="28" fill="#6c4918" stroke="#f1d47d" stroke-width="5"/>
+          <ellipse cx="350" cy="253" rx="88" ry="19" fill="#241607"/>
+
+          <g fill="url(#morkiranGold)" stroke="#edcf78" stroke-width="5">
+            <ellipse cx="350" cy="238" rx="22" ry="14"/>
+            <ellipse cx="243" cy="252" rx="28" ry="13" transform="rotate(-24 243 252)"/>
+            <ellipse cx="457" cy="252" rx="28" ry="13" transform="rotate(24 457 252)"/>
+            <ellipse cx="180" cy="269" rx="28" ry="13" transform="rotate(-38 180 269)"/>
+            <ellipse cx="520" cy="269" rx="28" ry="13" transform="rotate(38 520 269)"/>
+            <ellipse cx="128" cy="286" rx="26" ry="12" transform="rotate(-48 128 286)"/>
+            <ellipse cx="572" cy="286" rx="26" ry="12" transform="rotate(48 572 286)"/>
+          </g>
+
+          <g fill="#241607" opacity=".9">
+            <circle cx="350" cy="238" r="4"/>
+            <circle cx="243" cy="252" r="4"/>
+            <circle cx="457" cy="252" r="4"/>
+            <circle cx="180" cy="269" r="4"/>
+            <circle cx="520" cy="269" r="4"/>
+            <circle cx="128" cy="286" r="4"/>
+            <circle cx="572" cy="286" r="4"/>
+          </g>
+
+          <ellipse cx="350" cy="172" rx="50" ry="15" fill="url(#morkiranGold)" stroke="#edcf78" stroke-width="5"/>
+          <path d="M350 171 C326 166 316 145 322 126 C328 107 339 95 350 87 C361 95 372 107 378 126 C384 145 374 166 350 171Z" fill="url(#morkiranGold)" stroke="#edcf78" stroke-width="5"/>
+
+          <ellipse cx="350" cy="87" rx="31" ry="10" fill="url(#morkiranGold)" stroke="#edcf78" stroke-width="5"/>
+          <path d="M350 87 C329 69 321 47 350 22 C379 47 371 69 350 87Z" fill="url(#morkiranGold)" stroke="#edcf78" stroke-width="5"/>
+          <ellipse cx="350" cy="22" rx="20" ry="8" fill="url(#morkiranGold)" stroke="#edcf78" stroke-width="5"/>
+
+          <g fill="none" stroke="#f5dfa0" stroke-width="3" opacity=".68">
+            <path d="M350 508 C358 425 358 340 350 285"/>
+            <path d="M350 220 C342 180 350 130 350 87"/>
+            <path d="M350 255 C318 238 286 228 243 245"/>
+            <path d="M350 255 C382 238 414 228 457 245"/>
+          </g>
+        </g>
+
+        <g fill="none" stroke="#251709" stroke-width="5">
+          <path d="M350 235 Q350 221 350 210"/>
+          <path d="M243 248 Q243 238 243 228"/>
+          <path d="M457 248 Q457 238 457 228"/>
+          <path d="M180 265 Q180 255 180 245"/>
+          <path d="M520 265 Q520 255 520 245"/>
+          <path d="M128 282 Q128 272 128 262"/>
+          <path d="M572 282 Q572 272 572 262"/>
+        </g>
+
+        <g class="flame" fill="url(#flameColor)">
+          <path d="M340 210 C326 188 341 170 350 156 C356 174 365 190 352 210Z"/>
+          <path d="M233 228 C219 206 234 188 243 174 C249 192 258 208 245 228Z"/>
+          <path d="M447 228 C433 206 448 188 457 174 C463 192 472 208 459 228Z"/>
+          <path d="M170 245 C156 223 171 205 180 191 C186 209 195 225 182 245Z"/>
+          <path d="M510 245 C496 223 511 205 520 191 C526 209 535 225 522 245Z"/>
+          <path d="M118 262 C104 240 119 222 128 208 C134 226 143 242 130 262Z"/>
+          <path d="M562 262 C548 240 563 222 572 208 C578 226 587 242 574 262Z"/>
+        </g>
+      </svg>
     </button>
     <a href="#details" class="btn" onclick="lightDiya(document.querySelector('.diya'))">EXPLORE OUR INVITATION ↓</a>
   </div>
