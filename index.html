@@ -566,6 +566,12 @@ section {
   box-shadow:0 0 20px #d9b36c44;
 }
 
+#musicButton.hidden {
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
 /* FOOTER */
 
 footer {
@@ -966,7 +972,7 @@ footer .script {
   <source src="https://assets.mixkit.co/music/1052/1052.mp3" type="audio/mpeg">
 </audio>
 
-<button id="musicButton" onclick="toggleMusic()"
+<button id="musicButton" class="hidden" onclick="toggleMusic()"
 aria-label="Toggle wedding music">♫</button>
 
 <script>
@@ -990,15 +996,21 @@ for(let i=0;i<35;i++){
 // ENTER INVITATION
 
 const music=document.getElementById('weddingMusic');
+const musicButton=document.getElementById('musicButton');
+let invitationOpen=false;
+let musicWasPlaying=false;
 
 function enterInvitation(){
 
   document.getElementById('opening').classList.add('hide');
+  invitationOpen=true;
+  musicButton.classList.remove('hidden');
 
   music.play().then(()=>{
-    document.getElementById('musicButton').textContent='♫';
+    musicWasPlaying=true;
+    musicButton.textContent='♫';
   }).catch(()=>{
-    document.getElementById('musicButton').textContent='♪';
+    musicButton.textContent='♪';
   });
 
 }
@@ -1018,20 +1030,43 @@ function toggleDoor(door){
 
 function toggleMusic(){
 
+  if(!invitationOpen) return;
+
   if(music.paused){
 
     music.play().then(()=>{
-      document.getElementById('musicButton').textContent='♫';
+      musicWasPlaying=true;
+      musicButton.textContent='♫';
     }).catch(()=>{});
 
   }else{
 
     music.pause();
-    document.getElementById('musicButton').textContent='♪';
+    musicWasPlaying=false;
+    musicButton.textContent='♪';
 
   }
 
 }
+
+document.addEventListener('visibilitychange',()=>{
+
+  if(document.hidden){
+    if(!music.paused){
+      musicWasPlaying=true;
+      music.pause();
+    }
+  }else if(invitationOpen && musicWasPlaying){
+    music.play().catch(()=>{});
+  }
+
+});
+
+window.addEventListener('pagehide',()=>{
+  musicWasPlaying=false;
+  music.pause();
+  music.currentTime=0;
+});
 
 // COUNTDOWN TO WEDDING DAY
 
